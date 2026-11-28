@@ -91,3 +91,16 @@ because - I am happy because it is Friday.
 beautiful
 library
 ```
+
+---
+
+## Science Coach (Periodo 2)
+
+Plataforma tutor de **Science (5.º grado)** para preparar el test del periodo 2. Contenido tomado de las presentaciones **P2 W1, P2 W2 y P2 W3** (29 oct – 12 nov) y de la tarea 4.3:
+
+- Cap. 4: 4.1 Respiratory System, 4.2 Muscular Strength & Endurance, 4.3 Muscular System
+- Cap. 5: 5.1 Fundamental & Derived Quantities, 5.2–5.3 SI, Rounding & Unit Conversion
+
+Incluye flashcards con audio, quizzes por tema, mapa muscular interactivo, laboratorio de redondeo y conversiones con ejercicios ilimitados, examen de práctica de 25 preguntas, repaso de errores e historial. El progreso se guarda en el navegador (`localStorage`).
+
+Dirección: `https://gramirezfunes-cyber.github.io/jerifes/science/`

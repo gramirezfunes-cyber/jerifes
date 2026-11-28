@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Science Coach P2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, encouraging coach for a 5th grader; short sentences, big targets
+   IDEA: a classroom science journal with a lab bench of units to master
+   PICTURE: the working tool itself — unit cards with mastery meters, then quiz, cards, muscle map, math lab
+   COLOUR and TYPE: slide blue #2457d6 dominant, white panels, orange #ff7a1a accent, coral for the body units; Fredoka + Nunito
+   LAYOUT: one column up to 980px; header band, mode tabs, then the active view */
+:root{color-scheme:light dark;
+--bg:light-dark(#eef3ff,#0b1530);--panel:light-dark(#ffffff,#132147);--ink:light-dark(#0f1b3d,#eef2ff);--soft:light-dark(#5a6688,#a9b4d6);
+--blue:#2457d6;--blue2:light-dark(#dbe5ff,#1d3170);--orange:#ff7a1a;--coral:#e8566b;--green:light-dark(#178a4a,#4fd38b);--red:light-dark(#c62f3c,#ff7b86);
+--line:light-dark(#d5def5,#26386b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+header{background:var(--blue);color:#fff;padding:22px max(5vw,16px) 18px}
+.hwrap{max-width:980px;margin:0 auto;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header h1{font-size:clamp(28px,5vw,42px)}header p{margin:4px 0 0;opacity:.9}
+header svg{width:120px;height:72px;flex:none}
+nav{background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+nav .in{max-width:980px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:8px max(5vw,16px)}
+nav button{flex:none}
+main{max-width:980px;margin:0 auto;padding:22px max(5vw,16px) 60px}
+button{font:inherit;font-weight:800;border:0;border-radius:12px;min-height:44px;padding:10px 16px;cursor:pointer;background:var(--blue2);color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+button.pri{background:var(--blue);color:#fff}button.acc{background:var(--orange);color:#fff}
+nav button.on{background:var(--blue);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}
+.unit h3{font-size:21px;margin-bottom:4px}.unit .tag{font-weight:800;font-size:13px;color:var(--soft)}
+.meter{height:12px;background:var(--blue2);border-radius:99px;overflow:hidden;margin:12px 0 6px}.meter i{display:block;height:100%;background:var(--orange);border-radius:99px;transition:width .5s}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.lead{font-size:19px;margin:0 0 18px}
+.qbox{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,30px)}
+.qtop{display:flex;justify-content:space-between;gap:10px;color:var(--soft);font-weight:800;font-size:14px;flex-wrap:wrap}
+.qtext{font-size:clamp(20px,3vw,25px);font-family:Fredoka,sans-serif;font-weight:500;margin:14px 0 18px;line-height:1.3}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;background:var(--bg);border:2px solid var(--line);font-weight:600}
+.opt.ok{border-color:var(--green);background:color-mix(in srgb,var(--green) 16%,var(--panel))}
+.opt.no{border-color:var(--red);background:color-mix(in srgb,var(--red) 14%,var(--panel))}
+.fb{margin-top:16px;padding:14px 16px;border-radius:14px;background:var(--blue2)}
+.fb b.good{color:var(--green)}.fb b.bad{color:var(--red)}
+input.num{font:inherit;font-size:20px;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);width:min(100%,240px)}
+.steps{white-space:pre-line;font-family:inherit}
+.flash{min-height:250px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;cursor:pointer;border:2px solid var(--line);border-radius:22px;background:var(--panel);padding:26px;user-select:none}
+.flash .side{font-size:13px;font-weight:800;color:var(--soft);margin-bottom:10px}
+.flash .txt{font-family:Fredoka,sans-serif;font-size:clamp(22px,3.4vw,30px);line-height:1.25}
+.flash.back{background:color-mix(in srgb,var(--orange) 12%,var(--panel));border-color:var(--orange)}
+.flash.back .txt{font-family:Nunito,sans-serif;font-size:clamp(18px,2.6vw,22px);font-weight:600}
+.big{font-size:clamp(44px,8vw,72px);font-family:Fredoka,sans-serif;font-weight:700;color:var(--blue);line-height:1}
+.map{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:20px;align-items:start}
+.map svg{width:100%;height:auto;background:var(--panel);border:1px solid var(--line);border-radius:18px}
+.dot{cursor:pointer}.dot circle{fill:var(--orange);stroke:#fff;stroke-width:2}.dot text{fill:#fff;font:700 12px Nunito,sans-serif;pointer-events:none}
+.dot.sel circle{fill:var(--blue)}.dot.ok circle{fill:var(--green)}.dot.no circle{fill:var(--red)}
+.mlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.mlist button{text-align:left;font-size:15px}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{padding:8px;border-bottom:1px solid var(--line);text-align:left}
+.muted{color:var(--soft)}.small{font-size:14px}
+@media(max-width:600px){.map{grid-template-columns:1fr}.map svg{max-width:300px;margin:0 auto;display:block}header svg{display:none}}
+@media(prefers-reduced-motion:reduce){.meter i{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="hwrap">
+ <div><h1>Grace's Science Coach</h1><p>Period 2 · Oct 29 – Nov 12 · Chapters 4 &amp; 5</p></div>
+ <svg viewBox="0 0 120 72" aria-hidden="true"><rect x="4" y="46" width="112" height="18" rx="4" fill="#ffd34d"/><g stroke="#7a5a00" stroke-width="2">
+ <line x1="14" y1="46" x2="14" y2="56"/><line x1="26" y1="46" x2="26" y2="52"/><line x1="38" y1="46" x2="38" y2="56"/><line x1="50" y1="46" x2="50" y2="52"/><line x1="62" y1="46" x2="62" y2="56"/><line x1="74" y1="46" x2="74" y2="52"/><line x1="86" y1="46" x2="86" y2="56"/><line x1="98" y1="46" x2="98" y2="52"/><line x1="110" y1="46" x2="110" y2="56"/></g>
+ <path d="M60 8v18" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M58 24c-14-4-26 4-26 14 0 4 4 6 9 5 8-2 15-8 17-14zM62 24c14-4 26 4 26 14 0 4-4 6-9 5-8-2-15-8-17-14z" fill="#e8566b"/></svg>
+</div></header>
+<nav><div class="in" id="tabs"></div></nav>
+<main id="app"></main>
+
+<script>
+{
+const UNITS = {
+ r:{name:"4.1 Respiratory System & Fitness Factors", short:"Respiratory system"},
+ f:{name:"4.2 Muscular Strength & Endurance", short:"Strength & endurance"},
+ m:{name:"4.3 Muscular System", short:"Muscular system"},
+ q:{name:"5.1 Fundamental & Derived Quantities", short:"Physical quantities"},
+ c:{name:"5.2–5.3 SI, Rounding & Unit Conversion", short:"Rounding & conversion"}
+};
+
+const CARDS = {
+ r:[["Nostrils","Nose openings with hairs that block dust."],["Trachea","The windpipe: the main airway to the lungs. It filters the air you breathe in."],["Bronchi","The tubes that carry air from the trachea into each lung."],["Cilia","Tiny hairs in the bronchi that move back and forth to sweep dirt out."],["Mucus","A sticky substance that collects dust and germs in the airways."],["Lungs","The central organs of breathing. Spongy organs — the only human organs that float on water."],["Lobes","Sections of the lungs: 3 in the right lung, 2 in the left lung."],["Alveoli","Tiny air sacs with a big role: oxygen and carbon dioxide (CO₂) are exchanged there."],["Diaphragm","A dome-shaped muscle under the lungs that contracts when you breathe in."],["Oxygen","The essential gas your body needs for life and energy."],["How many breaths a day?","About 20,000 breaths every day — automatically!"],["Path of air","Nostrils → trachea → bronchi → lungs → alveoli"],["Genesis 2:7","“Then the Lord God formed a man from the dust of the ground and breathed into his nostrils the breath of life, and the man became a living being.”"]],
+ f:[["Physical fitness is based on…","Aerobic endurance, muscular strength and endurance, agility, flexibility, and body composition."],["Warm-up","Light exercise that sends warm blood to the muscles, raising their temperature before exercise. It makes muscles looser and lowers the chance of injury."],["Cool-down","Slowly lowering the exercise intensity until heart rate and breathing return to normal."],["How to stretch","Slowly! Hold each stretch 15–30 seconds. Never bounce or jerk."],["Jerking","Making a short, sudden movement — something you must NOT do when stretching."],["Aerobic","Means “with oxygen.” Aerobic exercise helps your body use oxygen well and builds endurance of the heart, lungs and muscles."],["How much aerobic exercise?","At least 20 to 30 minutes, three times a week."],["Muscular strength","The ability to produce a GREAT amount of force for a SHORT time."],["Muscular endurance","The ability to keep producing a MODERATE force for a LONG time."],["If you never moved for a month…","Muscles become flabby, blood circulation becomes sluggish, and bones become weak."],["Sluggish","Moving or working more slowly than usual, with less energy."],["Physical therapists","Trained professionals who exercise the muscles of patients who must stay in bed or in a wheelchair."],["Sartorius","The LONGEST muscle in the body. It runs across the front of the thigh, from the outside of the hip to the inside of the knee."],["Deltoid","The shoulder muscle."],["How do muscles grow?","Muscle cells do NOT divide. Exercise makes the heart send them more blood and nutrients, so each muscle fiber gets thicker."],["1 Corinthians 9:24–27","“Run in such a way as to get the prize… Every athlete exercises self-control in all things.”"]],
+ m:[["How many muscles and bones?","Over 600 muscles and 206 bones, designed to work together."],["Voluntary movement","A movement you control on purpose, like wiggling your fingers."],["Involuntary movement","A movement that happens automatically, like your heartbeat."],["The 3 types of muscle","Skeletal, smooth, and cardiac."],["Skeletal muscle","Attached to bones; helps you move. It is voluntary."],["Smooth muscle","Found in organs like the stomach and intestines. It is involuntary."],["Cardiac muscle","Found only in the heart. It is involuntary and never stops."],["Tendons","Strong cords that connect muscles to bones."],["Muscles work in pairs","Muscles can only pull. To bend your arm the biceps contracts; to straighten it the triceps contracts."],["Biceps","Muscle on the front of the upper arm."],["Triceps","Muscle on the back of the upper arm."],["Pectorals","Chest muscles."],["Rectus abdominis","The “six-pack” muscle on the front of the belly."],["External obliques","Muscles on the sides of the belly."],["Quadriceps","Big muscles on the front of the thigh."],["Gastrocnemius","The calf muscle, on the lower leg."],["Brachioradialis","Muscle of the forearm."],["Psalm 139:14","“I praise you because I am fearfully and wonderfully made; your works are wonderful, I know that full well.”"]],
+ q:[["Physical quantity","A property that can be measured. It has a number and a unit. Example: 60 km."],["Measurement","Comparing a quantity with a standard unit. It tells how much of a quantity there is."],["Fundamental quantities","Basic quantities that cannot be broken down further. They are the foundation of all other measurements."],["Derived quantities","Quantities formed by combining fundamental quantities. They depend on one or more basic quantities."],["The 7 fundamental quantities","Mass, length, time, temperature, luminous intensity, electric current, amount of substance."],["Mass","Unit: kilogram · Symbol: kg"],["Length","Unit: meter · Symbol: m"],["Time","Unit: second · Symbol: s"],["Temperature","Unit: kelvin · Symbol: K"],["Luminous intensity","Unit: candela · Symbol: cd"],["Electric current","Unit: ampere · Symbol: A"],["Amount of substance","Unit: mole · Symbol: mol"],["Volume","Derived · Unit: cubic meter · Symbol: m³"],["Density","Derived · Unit: kilograms per cubic meter · Symbol: kg/m³"],["Speed","Derived · Unit: meter per second · Symbol: m/s"],["Force","Derived · Unit: newton · Symbol: N (kg·m/s²)"],["Energy","Derived · Unit: joule · Symbol: J (kg·m²/s²)"],["Pressure","Derived · Unit: pascal · Symbol: Pa (kg/(m·s²))"],["Colossians 3:23–24","“Whatever you do, work heartily, as for the Lord and not for men…” Measuring carefully honors God's orderly creation."]],
+ c:[["Rounding: Step 1","Find the place value you are rounding to (tenths, hundredths…)."],["Rounding: Step 2","Look at the digit to the RIGHT. If it is less than 5, the digit stays the same."],["Rounding: Step 3","If the digit to the right is 5 or more, round UP by 1."],["Place values","2.548 → 5 is tenths, 4 is hundredths, 8 is thousandths."],["Round 2.548 to the nearest tenth","2.5 (the 4 is less than 5)"],["Round 14.745 to the nearest hundredth","14.75 (the 5 rounds the 4 up)"],["Round 897.321 to the nearest hundredth","897.32 (the 1 keeps the 2 the same)"],["Magic conversion formula","Given value × (target unit ÷ given unit) = new value. Put the unit you want to cancel on the bottom."],["1 km =","1000 m"],["1 m =","100 cm"],["1 g =","1000 mg"],["1 kg =","1000 g"],["1 L =","1000 mL"],["1 kL =","1000 L"],["1 lb =","454 g"],["1 kg =","2.2 lb (more exactly 2.2046 lb)"],["1 mile =","1.609 km"],["1 m =","39.3701 in"],["1 km =","0.621371 miles"],["Bigger unit → smaller unit","Multiply (example: 0.85 km × 1000 = 850 m)."],["Smaller unit → bigger unit","Divide (example: 6,250 mg ÷ 1000 = 6.25 g)."]]
+};
+
+const Q = [
+// 4.1
+["r","Where are oxygen and carbon dioxide exchanged in the lungs?","Alveoli",["Bronchi","Trachea","Lobes"],"Alveoli are tiny, spongy air sacs where gas exchange happens."],
+["r","What is the main airway to the lungs, also called the windpipe?","Trachea",["Diaphragm","Alveoli","Esophagus"],"The trachea (windpipe) carries air to the lungs and filters it."],
+["r","Which dome-shaped muscle contracts when you breathe in?","Diaphragm",["Deltoid","Trachea","Sartorius"],"The diaphragm sits under the lungs and contracts as you inhale."],
+["r","What are the nose openings with hairs that block dust?","Nostrils",["Alveoli","Cilia","Lobes"],"Nostrils have hairs that stop dust."],
+["r","Tiny hairs that move back and forth in the bronchi are called…","Cilia",["Mucus","Alveoli","Tendons"],"Cilia sweep dirt and germs out of the airways."],
+["r","What sticky substance collects dust and germs in the airways?","Mucus",["Oxygen","Cilia","Plasma"],"Mucus traps dust and germs."],
+["r","How many lobes does the RIGHT lung have?","3",["2","4","1"],"Right lung: 3 lobes. Left lung: 2 lobes."],
+["r","How many lobes does the LEFT lung have?","2",["3","5","1"],"The left lung has 2 lobes (it leaves room for the heart)."],
+["r","Which organs are the only human organs that float on water?","The lungs",["The heart","The stomach","The kidneys"],"The lungs are spongy and full of air, so they float."],
+["r","Which gas is essential for life and energy?","Oxygen",["Carbon dioxide","Nitrogen","Helium"],"Our body needs oxygen for life and energy."],
+["r","About how many breaths do you take every day?","About 20,000",["About 2,000","About 200","About 2 million"],"God designed us to breathe about 20,000 times a day — automatically."],
+["r","After running in place for 30 seconds your breathing is heavy because…","Your muscles need more oxygen",["Your lungs get smaller","You need less air","Your diaphragm stops working"],"Working muscles need more oxygen, so you breathe faster and deeper."],
+["r","Which shows the correct path of air into the body?","Nostrils → trachea → bronchi → alveoli",["Trachea → nostrils → alveoli → bronchi","Alveoli → bronchi → trachea → nostrils","Nostrils → alveoli → trachea → bronchi"],"Air enters the nostrils, goes down the trachea, into the bronchi and ends in the alveoli."],
+["r","Genesis 2:7 says God breathed into man's nostrils…","the breath of life",["a strong wind","fresh air","the morning light"],"“…breathed into his nostrils the breath of life, and the man became a living being.”"],
+// 4.2
+["f","Which is NOT one of the parts of physical fitness?","Eye color",["Flexibility","Agility","Aerobic endurance"],"Fitness = aerobic endurance, muscular strength and endurance, agility, flexibility and body composition."],
+["f","What does a warm-up do?","Sends warm blood to the muscles and raises their temperature",["Makes your heart rate return to normal","Makes your muscles stiff","Replaces exercise"],"Warm-ups prepare muscles and reduce the chance of injury."],
+["f","What does a cool-down do?","Slowly lowers intensity until heart rate and breathing return to normal",["Raises your muscle temperature","Makes you breathe faster","Builds big muscles quickly"],"A cool-down gradually decreases intensity after hard exercise."],
+["f","How long should you hold a stretch?","15 to 30 seconds",["1 to 2 seconds","5 minutes","Until it hurts a lot"],"Stretch slowly to the point of tightness and hold 15–30 seconds."],
+["f","When stretching you should NEVER…","bounce or jerk",["breathe","move slowly","hold the stretch"],"Bouncing or jerking (sudden movements) can hurt your muscles."],
+["f","The word “aerobic” refers to…","the presence of oxygen",["lifting heavy weights","no oxygen","resting"],"Aerobic means “with oxygen.”"],
+["f","How much aerobic exercise do studies say you need?","At least 20–30 minutes, three times a week",["5 minutes once a month","2 hours every day only","Only on weekends for 5 minutes"],"At least 20 to 30 minutes, three times a week."],
+["f","Producing a GREAT force for a SHORT time is called…","Muscular strength",["Muscular endurance","Flexibility","Agility"],"Strength = great force, short time."],
+["f","Producing a MODERATE force for a LONG time is called…","Muscular endurance",["Muscular strength","Body composition","Balance"],"Endurance = moderate force, long time."],
+["f","If you stayed in bed and never moved for a month, what would happen?","Muscles flabby, circulation sluggish, bones weak",["Muscles would get bigger","Bones would get stronger","Nothing would change"],"Inactivity weakens muscles, circulation and bones."],
+["f","Who exercises the muscles of patients who must stay in bed or in a wheelchair?","Physical therapists",["Pilots","Pharmacists","Coaches only"],"Physical therapists are specially trained to do this."],
+["f","What is the longest muscle in the human body?","Sartorius",["Deltoid","Biceps","Gastrocnemius"],"The sartorius runs from the outside of the hip to the inside of the knee."],
+["f","The deltoid is the muscle of the…","shoulder",["calf","chest","forearm"],"Deltoid = shoulder muscle."],
+["f","How do muscles get stronger with exercise?","The muscle fibers get thicker",["Muscle cells divide into more cells","Bones turn into muscles","Muscles get longer than bones"],"Muscle cells do NOT divide; more blood and nutrients make the fibers thicker."],
+["f","“Sluggish” means…","moving or working more slowly, with less energy",["very fast","very strong","full of oxygen"],"Sluggish = slow and with less energy."],
+["f","1 Corinthians 9:24–27 says every athlete exercises…","self-control in all things",["only on Sundays","without rules","to win money"],"“Every athlete exercises self-control in all things.”"],
+// 4.3
+["m","About how many muscles are in the human body?","More than 600",["About 206","About 50","More than 6,000"],"Over 600 muscles — and 206 bones."],
+["m","How many bones does the human body have?","206",["600","106","1,000"],"206 bones work with over 600 muscles."],
+["m","Which is a VOLUNTARY movement?","Wiggling your fingers",["Your heartbeat","Digesting food","Your pupils changing size"],"You control wiggling your fingers on purpose."],
+["m","Which is an INVOLUNTARY movement?","Your heartbeat",["Kicking a ball","Waving hello","Writing your name"],"Your heart beats automatically."],
+["m","What are the three major types of muscles?","Skeletal, smooth, and cardiac",["Biceps, triceps, and deltoid","Smooth, rough, and soft","Skeletal, bone, and tendon"],"Skeletal (move bones), smooth (organs), cardiac (heart)."],
+["m","Which type of muscle is found only in the heart?","Cardiac",["Skeletal","Smooth","Sartorius"],"Cardiac muscle works automatically and never stops."],
+["m","Which type of muscle is attached to bones and you control it?","Skeletal",["Cardiac","Smooth","Mucus"],"Skeletal muscles are voluntary and move your bones."],
+["m","Which type of muscle is in organs like the stomach and works automatically?","Smooth",["Skeletal","Cardiac","Deltoid"],"Smooth muscle is involuntary."],
+["m","What connects muscles to bones?","Tendons",["Alveoli","Cilia","Lobes"],"Tendons are strong cords linking muscle to bone."],
+["m","Muscles can only…","pull",["push","divide","float"],"Muscles pull, so they work in pairs."],
+["m","To BEND your arm, which muscle contracts?","Biceps",["Triceps","Quadriceps","Pectorals"],"Biceps (front) bends; triceps (back) straightens."],
+["m","Where are the pectorals?","Chest",["Calf","Forearm","Back of the thigh"],"Pectorals = chest muscles."],
+["m","Where is the gastrocnemius?","Calf (lower leg)",["Shoulder","Belly","Upper arm"],"Gastrocnemius = calf muscle."],
+["m","The quadriceps are found on the…","front of the thigh",["back of the upper arm","shoulder","chest"],"Quadriceps = front of the thigh."],
+["m","The triceps is on the…","back of the upper arm",["front of the upper arm","calf","neck"],"Triceps = back of the upper arm."],
+["m","The “six-pack” muscle on the front of the belly is the…","rectus abdominis",["external obliques","sartorius","brachioradialis"],"Rectus abdominis runs down the front of the abdomen."],
+["m","The muscles on the SIDES of the belly are the…","external obliques",["pectorals","rectus abdominis","deltoids"],"External obliques are on the sides."],
+["m","The brachioradialis is a muscle of the…","forearm",["thigh","chest","foot"],"Brachioradialis = forearm."],
+["m","Psalm 139:14 says “I praise you because I am…","fearfully and wonderfully made”",["strong and fast”","the best athlete”","never tired”"],"“I praise you because I am fearfully and wonderfully made.”"],
+// 5.1
+["q","A physical quantity is…","a property that can be measured",["a feeling","a color you like","a Bible verse"],"Physical quantities can be measured and use a number plus a unit."],
+["q","A physical quantity is written with…","a number and a unit",["only a number","only a unit","a letter and a color"],"Example: 60 km → number 60, unit km."],
+["q","Measurement is…","comparing a quantity with a standard unit",["guessing a number","adding two numbers","drawing a picture"],"It tells how much of a quantity there is."],
+["q","Fundamental quantities are…","basic quantities that cannot be broken down further",["made by combining other quantities","always measured in kelvin","not used in science"],"They are the foundation of all other measurements."],
+["q","Derived quantities are…","formed by combining fundamental quantities",["impossible to measure","the same as fundamental quantities","only about time"],"Example: speed = length ÷ time."],
+["q","What is the SI unit of mass?","Kilogram (kg)",["Meter (m)","Newton (N)","Liter (L)"],"Mass → kilogram, kg."],
+["q","What is the SI unit of length?","Meter (m)",["Kilogram (kg)","Second (s)","Kelvin (K)"],"Length → meter, m."],
+["q","What is the SI unit of time?","Second (s)",["Minute (min)","Mole (mol)","Meter (m)"],"Time → second, s."],
+["q","What is the SI unit of temperature?","Kelvin (K)",["Candela (cd)","Ampere (A)","Joule (J)"],"Temperature → kelvin, K."],
+["q","Luminous intensity is measured in…","candela (cd)",["ampere (A)","pascal (Pa)","kelvin (K)"],"Luminous intensity → candela, cd."],
+["q","Electric current is measured in…","ampere (A)",["candela (cd)","mole (mol)","newton (N)"],"Electric current → ampere, A."],
+["q","Amount of substance is measured in…","mole (mol)",["meter (m)","kilogram (kg)","joule (J)"],"Amount of substance → mole, mol."],
+["q","Which is a FUNDAMENTAL quantity?","Time",["Speed","Density","Volume"],"Time is basic; speed, density and volume are derived."],
+["q","Which is a DERIVED quantity?","Speed",["Mass","Length","Temperature"],"Speed combines length and time (m/s)."],
+["q","The unit of speed is…","meter per second (m/s)",["kilogram (kg)","cubic meter (m³)","pascal (Pa)"],"Speed → m/s."],
+["q","The unit of volume is…","cubic meter (m³)",["meter (m)","kg/m³","newton (N)"],"Volume → m³."],
+["q","Density is measured in…","kilograms per cubic meter (kg/m³)",["meters per second","joules","seconds"],"Density → kg/m³."],
+["q","The joule (J) is the unit of…","energy",["pressure","force","length"],"Energy → joule, J."],
+["q","The pascal (Pa) is the unit of…","pressure",["energy","mass","speed"],"Pressure → pascal, Pa."],
+["q","The newton (N) is the unit of…","force",["temperature","volume","time"],"Force → newton, N = kg·m/s²."],
+["q","Height is an example of which fundamental quantity?","Length",["Mass","Time","Temperature"],"Height is measured in meters → length."],
+["q","Spiky is 0.76 m tall and Bubbles is 61 cm tall. Who is taller?","Spiky (0.76 m > 0.61 m)",["Bubbles (61 > 0.76)","They are the same","You can't compare them"],"Convert first: 61 cm ÷ 100 = 0.61 m. Then 0.76 m > 0.61 m."],
+// 5.2-5.3
+["c","When rounding, if the digit to the right is 5 or more, you…","round up by 1",["keep the digit the same","delete the number","round down by 1"],"5 or more → round up."],
+["c","When rounding, if the digit to the right is less than 5, you…","keep the digit the same",["round up by 1","add 5","double it"],"Less than 5 → stays the same."],
+["c","In 2.548, which digit is in the hundredths place?","4",["5","8","2"],"2 . 5 (tenths) 4 (hundredths) 8 (thousandths)."],
+["c","Round 2.548 to the nearest tenth.","2.5",["2.6","2.55","3"],"The digit after 5 is 4 (less than 5), so it stays 2.5."],
+["c","Round 14.745 to the nearest hundredth.","14.75",["14.74","14.7","14.8"],"The 5 in the thousandths rounds the 4 up to 5."],
+["c","Round 897.321 to two decimal places.","897.32",["897.33","897.3","898"],"The 1 keeps the 2 the same."],
+["c","Round 579.2678 to two decimal places.","579.27",["579.26","579.3","579.268"],"The 7 rounds the 6 up to 7."],
+["c","Round 1.255 to two decimal places.","1.26",["1.25","1.3","1.2"],"The 5 rounds the 5 up to 6."],
+["c","To convert 0.85 km to meters you…","multiply by 1000",["divide by 1000","multiply by 100","divide by 10"],"1 km = 1000 m → 0.85 × 1000 = 850 m."],
+["c","0.85 km = ? m","850 m",["85 m","8,500 m","0.00085 m"],"0.85 × 1000 = 850 m (the bridge example)."],
+["c","6,250 mg = ? g","6.25 g",["62.5 g","625 g","6,250,000 g"],"6,250 ÷ 1000 = 6.25 g."],
+["c","2.75 kL = ? L","2,750 L",["275 L","27.5 L","0.00275 L"],"1 kL = 1000 L → 2.75 × 1000 = 2,750 L."],
+["c","4,500 mL = ? L","4.5 L",["45 L","450 L","4,500,000 L"],"1000 mL = 1 L → 4,500 ÷ 1000 = 4.5 L."],
+["c","950 cm = ? m","9.5 m",["95 m","0.95 m","95,000 m"],"100 cm = 1 m → 950 ÷ 100 = 9.5 m."],
+["c","8.75 kg = ? g","8,750 g",["875 g","87.5 g","0.00875 g"],"1 kg = 1000 g → 8.75 × 1000 = 8,750 g."],
+["c","1 pound (lb) is about how many grams?","454 g",["100 g","1000 g","2.2 g"],"1 lb = 454 g."],
+["c","1,500 g is about how many pounds?","3.30 lb",["681,000 lb","1.5 lb","33 lb"],"1,500 ÷ 454 = 3.30396… → 3.30 lb."],
+["c","Karina weighed 6.5 lb at birth. In kg (1 kg = 2.2046 lb) that is…","2.95 kg",["14.33 kg","6.5 kg","0.34 kg"],"6.5 ÷ 2.2046 = 2.948… → 2.95 kg."],
+["c","A boa is 2.5 m long. In inches (1 m = 39.3701 in) that is…","98.43 in",["15.75 in","250 in","39.37 in"],"2.5 × 39.3701 = 98.425… → 98.43 in."],
+["c","A marathon is 42.195 km. In miles (1 km = 0.621371 mi) that is…","26.22 miles",["67.91 miles","42.20 miles","4.22 miles"],"42.195 × 0.621371 = 26.2187… → 26.22 miles."],
+["c","5 miles = ? km (1 mile = 1.609 km)","8.045 km",["3.11 km","6.609 km","80.45 km"],"5 × 1.609 = 8.045 km."],
+["c","In the magic formula, the unit you want to CANCEL goes…","on the bottom of the conversion factor",["on the top of the conversion factor","nowhere","next to the answer"],"Given × (target ÷ given): the given unit on the bottom cancels."],
+["c","Going from a BIGGER unit to a SMALLER unit (like km → m) you usually…","multiply",["divide","subtract","add"],"Bigger → smaller: multiply. Smaller → bigger: divide."]
+].map((x,i)=>({id:"q"+i,u:x[0],q:x[1],a:x[2],o:x[3],e:x[4],type:"mc"}));
+
+const MUSCLES = [
+ [1,"Brachioradialis","forearm",62,265],[2,"Rectus abdominis","front of the belly (six-pack)",150,205],[3,"Sartorius","front of the thigh — the longest muscle",128,345],[4,"Gastrocnemius","calf (lower leg)",117,455],[5,"Pectorals","chest",128,138],[6,"Deltoids","shoulder",205,112],[7,"Triceps","back of the upper arm",228,170],[8,"Biceps","front of the upper arm",78,168],[9,"External obliques","sides of the belly",182,222],[10,"Quadriceps","front of the thigh",178,350]
+];
+
+// ---------- storage ----------
+const KEY="graceScienceCoachP2";
+let S={best:{},missed:{},history:[]};
+try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(S,JSON.parse(raw));}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+// ---------- helpers ----------
+const $=s=>document.querySelector(s);
+const app=$("#app");
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const fmt=x=>Number((+x).toFixed(6)).toLocaleString("en-US",{maximumFractionDigits:6});
+const speak=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.92;speechSynthesis.speak(u)}catch(e){}};
+
+// ---------- generated problems ----------
+const CONV=[
+ ["km","m",1000,"*","1 km = 1000 m",0],["m","km",1000,"/","1 km = 1000 m",0],["m","cm",100,"*","1 m = 100 cm",0],["cm","m",100,"/","1 m = 100 cm",0],
+ ["kg","g",1000,"*","1 kg = 1000 g",0],["g","kg",1000,"/","1 kg = 1000 g",0],["g","mg",1000,"*","1 g = 1000 mg",0],["mg","g",1000,"/","1 g = 1000 mg",0],
+ ["L","mL",1000,"*","1 L = 1000 mL",0],["mL","L",1000,"/","1 L = 1000 mL",0],["kL","L",1000,"*","1 kL = 1000 L",0],
+ ["lb","g",454,"*","1 lb = 454 g",1],["g","lb",454,"/","1 lb = 454 g",1],["kg","lb",2.2046,"*","1 kg = 2.2046 lb",1],["lb","kg",2.2046,"/","1 kg = 2.2046 lb",1],
+ ["miles","km",1.609,"*","1 mile = 1.609 km",1],["km","miles",0.621371,"*","1 km = 0.621371 miles",1],["m","in",39.3701,"*","1 m = 39.3701 in",1]
+];
+function genConv(){
+ const [f,t,k,op,fact,imp]=pick(CONV);const mult=op==="*";
+ let v;
+ if(imp) v = mult ? rnd(15,950)/10 : (f==="lb"? rnd(20,250)/10 : rnd(800,9000));
+ else v = mult ? pick([rnd(2,99)/100,rnd(11,999)/100,rnd(1,40)]) : rnd(50,9999);
+ const raw = mult? v*k : v/k;
+ const ans = imp? Math.round(raw*100)/100 : +raw.toFixed(6);
+ const one = u=>u==="miles"?"mile":u;
+ const fr = mult? `${fmt(v)} ${f} × (${fmt(k)} ${t} / 1 ${one(f)})` : `${fmt(v)} ${f} × (1 ${one(t)} / ${fmt(k)} ${f})`;
+ const calc = mult? `${fmt(v)} × ${fmt(k)}` : `${fmt(v)} ÷ ${fmt(k)}`;
+ return {type:"num",u:"c",id:"gen",q:`Convert ${fmt(v)} ${f} to ${t}.`+(imp?" Round to 2 decimal places.":""),ans,tol:imp?0.011:1e-6,unitLabel:t,
+  steps:`Step 1 — Conversion factor: ${fact}\nStep 2 — Set up so ${f} cancels: ${fr}\nStep 3 — Calculate: ${calc} = ${fmt(raw)}${imp?` → rounded: ${ans.toFixed(2)}`:""} ${t}`};
+}
+function genRound(){
+ const p=pick([1,2]);const extra=rnd(1,2);const dec=p+extra;
+ const n=rnd(1,999)+rnd(0,10**dec-1)/10**dec;const nStr=n.toFixed(dec);
+ const digits=nStr.split(".")[1];const look=+digits[p];const keep=+digits[p-1];
+ const ans=(Math.round((+nStr)*10**p+1e-7)/10**p);
+ const pn=p===1?"tenth":"hundredth";
+ return {type:"num",u:"c",id:"gen",q:`Round ${nStr} to the nearest ${pn}.`,ans,tol:1e-9,unitLabel:"",
+  steps:`Step 1 — The ${pn}s digit is ${keep}.\nStep 2 — Look right: the next digit is ${look}.\nStep 3 — ${look>=5?`${look} is 5 or more, so round UP`:`${look} is less than 5, so it stays the same`} → ${ans.toFixed(p)}`};
+}
+const genAny=()=>Math.random()<.4?genRound():genConv();
+
+// ---------- views ----------
+const TABS=[["home","Home"],["learn","Flashcards"],["quiz","Quizzes"],["muscles","Muscle map"],["lab","Math lab"],["test","Practice test"],["progress","My progress"]];
+let view="home";
+function setTabs(){$("#tabs").innerHTML=TABS.map(([k,l])=>`<button class="${k===view?"on":""}" data-tab="${k}">${l}</button>`).join("")}
+$("#tabs").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(b)go(b.dataset.tab)});
+function go(v,arg){view=v;setTabs();window.scrollTo(0,0);try{speechSynthesis.cancel()}catch(e){};({home,learn,quiz:quizMenu,muscles,lab,test,progress})[v](arg)}
+
+function home(){
+ const missed=Object.keys(S.missed).length;
+ app.innerHTML=`<p class="lead">Hi Grace! Your test covers everything from <b>Oct 29 to Nov 12</b>. Study the flashcards, then take a quiz for each unit. Aim for <b>90%</b> on every meter.</p>
+ <div class="grid">${Object.entries(UNITS).map(([k,u])=>{const b=S.best[k]||0;return `<div class="card unit"><span class="tag">${k==="q"||k==="c"?"Chapter 5 · Physical magnitudes":"Chapter 4 · Physical fitness in action"}</span><h3>${u.name}</h3>
+ <div class="meter"><i style="width:${b}%"></i></div><span class="small muted">Best quiz: ${b}%</span>
+ <div class="row"><button data-go="learn" data-u="${k}">Flashcards</button><button class="pri" data-go="quizU" data-u="${k}">Quiz</button></div></div>`}).join("")}
+ <div class="card unit"><span class="tag">Everything together</span><h3>Practice test</h3><p class="small muted">25 questions from all units, like the real test.</p><div class="row"><button class="acc" data-go="test">Start test</button>${missed?`<button data-go="review">Review ${missed} mistake${missed>1?"s":""}</button>`:""}</div></div></div>`;
+}
+app.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(!b)return;const g=b.dataset.go,u=b.dataset.u;
+ if(g==="learn")go("learn",u);else if(g==="quizU")startQuiz(u);else if(g==="test")go("test");else if(g==="review")startReview();else if(g==="home")go("home");else if(g==="lab")go("lab");});
+
+// flashcards
+let fc={u:"r",i:0,back:false,list:[]};
+function learn(u){
+ if(u)fc.u=u;fc.list=CARDS[fc.u].slice();fc.i=0;fc.back=false;drawFC();
+}
+function drawFC(){
+ const c=fc.list[fc.i];
+ app.innerHTML=`<div class="row" style="margin:0 0 14px">${Object.entries(UNITS).map(([k,u])=>`<button class="${k===fc.u?"pri":""}" data-fu="${k}">${u.short}</button>`).join("")}</div>
+ <div class="flash ${fc.back?"back":""}" id="flash" role="button" tabindex="0" aria-label="Flip card"><div class="side">${fc.back?"ANSWER":"TAP TO FLIP"} · ${fc.i+1} / ${fc.list.length}</div><div class="txt">${esc(fc.back?c[1]:c[0])}</div></div>
+ <div class="row"><button id="prev">Previous</button><button class="pri" id="flip">Flip</button><button id="next">Next</button><button id="say">Listen</button><button id="mix">Shuffle</button></div>`;
+ document.querySelectorAll("[data-fu]").forEach(b=>b.onclick=()=>learn(b.dataset.fu));
+ const flip=()=>{fc.back=!fc.back;drawFC()};
+ $("#flash").onclick=flip;$("#flip").onclick=flip;
+ $("#flash").onkeydown=e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();flip()}};
+ $("#prev").onclick=()=>{fc.i=(fc.i-1+fc.list.length)%fc.list.length;fc.back=false;drawFC()};
+ $("#next").onclick=()=>{fc.i=(fc.i+1)%fc.list.length;fc.back=false;drawFC()};
+ $("#say").onclick=()=>speak(c[0]+". "+c[1]);
+ $("#mix").onclick=()=>{fc.list=shuffle(fc.list);fc.i=0;fc.back=false;drawFC()};
+}
+document.addEventListener("keydown",e=>{if(view!=="learn"||e.target.tagName==="INPUT")return;if(e.key==="ArrowRight")$("#next")?.click();if(e.key==="ArrowLeft")$("#prev")?.click()});
+
+// quiz engine
+let QZ=null;
+function quizMenu(){
+ app.innerHTML=`<p class="lead">Pick a unit. Each quiz has 10 questions in a new order every time.</p><div class="grid">${Object.entries(UNITS).map(([k,u])=>`<div class="card unit"><h3>${u.name}</h3><div class="meter"><i style="width:${S.best[k]||0}%"></i></div><span class="small muted">Best: ${S.best[k]||0}% · ${Q.filter(x=>x.u===k).length} questions in the bank</span><div class="row"><button class="pri" data-go="quizU" data-u="${k}">Start quiz</button></div></div>`).join("")}</div>`;
+}
+function startQuiz(u){runQuiz(shuffle(Q.filter(x=>x.u===u)).slice(0,u==="c"?8:10).concat(u==="c"?[genAny(),genAny()]:[]),UNITS[u].name,u)}
+function startReview(){const l=Q.filter(x=>S.missed[x.id]);if(!l.length){go("home");return}runQuiz(shuffle(l),"Review my mistakes","review")}
+function test(){
+ app.innerHTML=`<div class="qbox"><h2>Practice test</h2><p>25 questions: 4 from each unit plus 5 math problems (rounding and conversions). Take your time — use paper for the math. There is no time limit.</p><button class="acc" id="go">Start the test</button></div>`;
+ $("#go").onclick=()=>{let l=[];for(const k of Object.keys(UNITS))l=l.concat(shuffle(Q.filter(x=>x.u===k)).slice(0,4));l=shuffle(l).concat([genRound(),genConv(),genConv(),genRound(),genConv()]);runQuiz(l,"Practice test","test")};
+}
+function runQuiz(list,title,key){QZ={list,title,key,i:0,score:0,wrong:[],done:false};drawQ()}
+function drawQ(){
+ const z=QZ,x=z.list[z.i];
+ const opts=x.type==="mc"?shuffle([x.a,...x.o]):null;
+ app.innerHTML=`<div class="qbox"><div class="qtop"><span>${esc(z.title)}</span><span>Question ${z.i+1} of ${z.list.length} · Score ${z.score}</span></div>
+ <div class="meter"><i style="width:${z.i/z.list.length*100}%"></i></div>
+ <div class="qtext">${esc(x.q)}</div>
+ ${x.type==="mc"?`<div class="opts">${opts.map(o=>`<button class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div>`:
+ `<form id="nf" class="row" style="align-items:center"><input class="num" id="nv" inputmode="decimal" autocomplete="off" placeholder="Your answer" aria-label="Your answer"> <span class="muted">${esc(x.unitLabel)}</span><button class="pri">Check</button></form>`}
+ <div id="fb"></div><div class="row"><button id="say">Listen</button><button data-go="home">Quit</button></div></div>`;
+ $("#say").onclick=()=>speak(x.q+(opts?". "+opts.join(". "):""));
+ if(opts)document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>answer(b.dataset.o===x.a,b));
+ else{$("#nv").focus();$("#nf").onsubmit=e=>{e.preventDefault();const v=parseFloat($("#nv").value.replace(/,/g,"").trim());if(isNaN(v))return;answer(Math.abs(v-x.ans)<=x.tol*Math.max(1,x.tol<0.01?Math.abs(x.ans):1),null,v)}}
+}
+function answer(ok,btn,val){
+ const z=QZ,x=z.list[z.i];if(z.locked)return;z.locked=true;
+ if(x.type==="mc"){document.querySelectorAll(".opt").forEach(b=>{b.disabled=true;if(b.dataset.o===x.a)b.classList.add("ok")});if(!ok&&btn)btn.classList.add("no")}
+ else{$("#nv").disabled=true;$("#nf button").disabled=true}
+ if(ok){z.score++;if(x.id!=="gen"&&S.missed[x.id]){S.missed[x.id]--;if(S.missed[x.id]<=0)delete S.missed[x.id]}}
+ else{z.wrong.push(x);if(x.id!=="gen")S.missed[x.id]=(S.missed[x.id]||0)+1}
+ save();
+ const right=x.type==="mc"?x.a:`${fmt(x.ans)} ${x.unitLabel}`;
+ $("#fb").innerHTML=`<div class="fb"><b class="${ok?"good":"bad"}">${ok?pick(["Correct!","Great job!","You got it!","Excellent!"]):"Not quite."}</b> ${ok?"":`The answer is <b>${esc(right)}</b>. `}<div class="steps">${esc(x.type==="mc"?x.e:x.steps)}</div></div>
+ <div class="row"><button class="pri" id="nx">${z.i+1<z.list.length?"Next question":"See my score"}</button></div>`;
+ $("#nx").focus();$("#nx").onclick=()=>{z.locked=false;z.i++;z.i<z.list.length?drawQ():finish()};
+}
+function finish(){
+ const z=QZ,pct=Math.round(z.score/z.list.length*100);
+ if(UNITS[z.key])S.best[z.key]=Math.max(S.best[z.key]||0,pct);
+ S.history.unshift({d:new Date().toISOString(),t:z.title,s:z.score,n:z.list.length});S.history=S.history.slice(0,60);save();
+ const msg=pct>=90?"Amazing! You're ready for this part.":pct>=70?"Good work! Review the ones you missed and try again.":"Keep going! Study the flashcards, then try again.";
+ app.innerHTML=`<div class="qbox"><div class="big">${pct}%</div><h2 style="margin-top:8px">${z.score} out of ${z.list.length}</h2><p>${msg}</p>
+ ${z.wrong.length?`<h3 style="margin-top:18px">Questions to review</h3><table><tr><th>Question</th><th>Correct answer</th></tr>${z.wrong.map(w=>`<tr><td>${esc(w.q)}</td><td><b>${esc(w.type==="mc"?w.a:fmt(w.ans)+" "+w.unitLabel)}</b></td></tr>`).join("")}</table>`:""}
+ <div class="row"><button class="pri" id="again">Try again</button>${Object.keys(S.missed).length?`<button data-go="review">Review my mistakes</button>`:""}<button data-go="home">Home</button></div></div>`;
+ $("#again").onclick=()=>{if(UNITS[z.key])startQuiz(z.key);else if(z.key==="test")go("test");else startReview()};
+}
+
+// muscle map
+let MM={mode:"explore",target:null,score:0,n:0,sel:null};
+function bodySVG(){
+ return `<svg viewBox="0 0 300 540" role="img" aria-label="Front view of the body with numbered muscles">
+ <g fill="#f3b7a0" stroke="#d98f7a" stroke-width="2" stroke-linecap="round">
+ <circle cx="150" cy="48" r="30"/><rect x="137" y="74" width="26" height="26" rx="8"/>
+ <path d="M96 104 Q150 88 204 104 L196 190 Q190 240 192 285 L108 285 Q110 240 104 190 Z"/></g>
+ <g stroke="#f3b7a0" stroke-linecap="round" fill="none"><path d="M98 110 L74 215 L58 320" stroke-width="28"/><path d="M202 110 L226 215 L242 320" stroke-width="28"/>
+ <path d="M126 290 L120 400 L116 500" stroke-width="40"/><path d="M174 290 L180 400 L184 500" stroke-width="40"/></g>
+ <g fill="#e8566b" opacity=".55"><ellipse cx="128" cy="138" rx="22" ry="15"/><ellipse cx="172" cy="138" rx="22" ry="15"/><rect x="136" y="168" width="28" height="80" rx="10"/><ellipse cx="102" cy="112" rx="14" ry="12"/><ellipse cx="198" cy="112" rx="14" ry="12"/><ellipse cx="78" cy="168" rx="11" ry="26"/><ellipse cx="222" cy="168" rx="11" ry="26"/><ellipse cx="122" cy="350" rx="16" ry="42"/><ellipse cx="178" cy="350" rx="16" ry="42"/><ellipse cx="117" cy="455" rx="13" ry="30"/><ellipse cx="183" cy="455" rx="13" ry="30"/></g>
+ ${MUSCLES.map(([n,,,x,y])=>`<g class="dot" data-m="${n}" tabindex="0" role="button" aria-label="Muscle ${n}"><circle cx="${x}" cy="${y}" r="12"/><text x="${x}" y="${y+4}" text-anchor="middle">${n}</text></g>`).join("")}
+ </svg>`;
+}
+function muscles(){
+ app.innerHTML=`<p class="lead">This is the worksheet diagram from 4.3. <b>Explore</b>: tap a number to learn the muscle. <b>Test me</b>: find the muscle I name.</p>
+ <div class="row" style="margin:0 0 14px"><button id="mx" class="${MM.mode==="explore"?"pri":""}">Explore</button><button id="mt" class="${MM.mode==="test"?"pri":""}">Test me</button></div>
+ <div class="map">${bodySVG()}<div class="card" id="mpanel"></div></div>`;
+ $("#mx").onclick=()=>{MM.mode="explore";muscles()};$("#mt").onclick=()=>{MM={mode:"test",score:0,n:0,order:shuffle(MUSCLES),k:0};muscles()};
+ document.querySelectorAll(".dot").forEach(d=>{d.onclick=()=>tapMuscle(+d.dataset.m,d);d.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();tapMuscle(+d.dataset.m,d)}}});
+ panel();
+}
+function panel(msg){
+ const p=$("#mpanel");
+ if(MM.mode==="explore"){p.innerHTML=msg||`<h3>Word bank</h3><div class="mlist" style="margin-top:10px">${MUSCLES.slice().sort((a,b)=>a[1].localeCompare(b[1])).map(m=>`<button data-mm="${m[0]}">${m[1]}</button>`).join("")}</div><p class="small muted">Tap a name to see where it is.</p>`;
+  p.querySelectorAll("[data-mm]").forEach(b=>b.onclick=()=>tapMuscle(+b.dataset.mm,document.querySelector(`.dot[data-m="${b.dataset.mm}"]`)));return}
+ if(MM.k>=MUSCLES.length){p.innerHTML=`<div class="big">${MM.score}/10</div><p>${MM.score>=9?"Muscle master!":"Practice again to get all 10."}</p><button class="pri" id="mr">Play again</button>`;$("#mr").onclick=()=>{MM={mode:"test",score:0,n:0,order:shuffle(MUSCLES),k:0};muscles()};return}
+ const t=MM.order[MM.k];p.innerHTML=`<span class="small muted">Find ${MM.k+1} of 10 · Score ${MM.score}</span><h3 style="font-size:26px;margin:8px 0">${t[1]}</h3>${msg||"<p>Tap its number on the body.</p>"}`;
+}
+function tapMuscle(n,el){
+ const m=MUSCLES.find(x=>x[0]===n);
+ document.querySelectorAll(".dot").forEach(d=>d.classList.remove("sel","ok","no"));
+ if(MM.mode==="explore"){el&&el.classList.add("sel");panel(`<span class="small muted">Number ${n}</span><h3 style="font-size:26px;margin:6px 0">${m[1]}</h3><p>Location: <b>${m[2]}</b>.</p><div class="row"><button id="ms">Listen</button><button id="mb">Word bank</button></div>`);$("#ms").onclick=()=>speak(m[1]+". "+m[2]);$("#mb").onclick=()=>panel();return}
+ if(MM.lock)return;const t=MM.order[MM.k];const ok=n===t[0];MM.lock=true;
+ el&&el.classList.add(ok?"ok":"no");if(!ok)document.querySelector(`.dot[data-m="${t[0]}"]`).classList.add("ok");
+ if(ok)MM.score++;
+ panel(`<p class="fb"><b class="${ok?"good":"bad"}">${ok?"Correct!":"Not quite."}</b> ${t[1]} is number ${t[0]}: ${t[2]}.</p><button class="pri" id="mn">Next</button>`);
+ $("#mn").onclick=()=>{MM.lock=false;MM.k++;document.querySelectorAll(".dot").forEach(d=>d.classList.remove("ok","no"));panel()};
+}
+
+// math lab
+let LAB={kind:"mix",p:null,streak:0};
+function lab(){
+ app.innerHTML=`<p class="lead">Unlimited practice. Use paper, then type your answer. Each answer shows the 3 steps from class.</p>
+ <div class="row" style="margin:0 0 14px">${[["mix","Mixed"],["round","Rounding"],["conv","Conversions"]].map(([k,l])=>`<button data-k="${k}" class="${LAB.kind===k?"pri":""}">${l}</button>`).join("")}</div><div id="labq"></div>
+ <div class="card" style="margin-top:14px"><h3>Cheat sheet</h3><p class="small">1 km = 1000 m · 1 m = 100 cm · 1 kg = 1000 g · 1 g = 1000 mg · 1 L = 1000 mL · 1 kL = 1000 L · 1 lb = 454 g · 1 kg = 2.2046 lb · 1 mile = 1.609 km · 1 km = 0.621371 mi · 1 m = 39.3701 in</p><p class="small muted">Bigger unit → smaller unit: multiply. Smaller → bigger: divide.</p></div>`;
+ document.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{LAB.kind=b.dataset.k;lab()});
+ nextLab();
+}
+function nextLab(){
+ const p=LAB.p=LAB.kind==="round"?genRound():LAB.kind==="conv"?genConv():genAny();
+ $("#labq").innerHTML=`<div class="qbox"><div class="qtop"><span>Math lab</span><span>Streak: ${LAB.streak}</span></div><div class="qtext">${esc(p.q)}</div>
+ <form id="lf" class="row" style="align-items:center"><input class="num" id="lv" inputmode="decimal" autocomplete="off" placeholder="Your answer" aria-label="Your answer"> <span class="muted">${esc(p.unitLabel)}</span><button class="pri">Check</button><button type="button" id="hint">Show steps</button></form><div id="lfb"></div></div>`;
+ $("#lv").focus();
+ $("#hint").onclick=()=>{LAB.streak=0;$("#lfb").innerHTML=`<div class="fb steps">${esc(p.steps)}</div><div class="row"><button class="pri" id="ln">New problem</button></div>`;$("#ln").onclick=nextLab};
+ $("#lf").onsubmit=e=>{e.preventDefault();const v=parseFloat($("#lv").value.replace(/,/g,""));if(isNaN(v))return;
+  const ok=Math.abs(v-p.ans)<=p.tol*Math.max(1,p.tol<0.01?Math.abs(p.ans):1);LAB.streak=ok?LAB.streak+1:0;
+  $("#lfb").innerHTML=`<div class="fb"><b class="${ok?"good":"bad"}">${ok?"Correct!":"Not quite."}</b> ${ok?"":`Answer: <b>${fmt(p.ans)} ${esc(p.unitLabel)}</b>`}<div class="steps">${esc(p.steps)}</div></div><div class="row"><button class="pri" id="ln">New problem</button></div>`;
+  $("#ln").onclick=nextLab;$("#ln").focus()};
+}
+
+// progress
+function progress(){
+ const missed=Q.filter(x=>S.missed[x.id]);
+ app.innerHTML=`<div class="grid">${Object.entries(UNITS).map(([k,u])=>`<div class="card"><h3>${u.short}</h3><div class="meter"><i style="width:${S.best[k]||0}%"></i></div><span class="small muted">Best quiz: ${S.best[k]||0}%</span></div>`).join("")}</div>
+ <div class="card" style="margin-top:14px"><h3>Questions I still miss (${missed.length})</h3>${missed.length?`<table class="small" style="margin-top:8px">${missed.map(x=>`<tr><td>${esc(x.q)}</td><td><b>${esc(x.a)}</b></td></tr>`).join("")}</table><div class="row"><button class="pri" data-go="review">Practice these</button></div>`:`<p class="muted">None yet — great!</p>`}</div>
+ <div class="card" style="margin-top:14px"><h3>My training history</h3>${S.history.length?`<table class="small" style="margin-top:8px"><tr><th>Date</th><th>Activity</th><th>Score</th></tr>${S.history.map(h=>`<tr><td>${esc(new Date(h.d).toLocaleString("en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}))}</td><td>${esc(h.t)}</td><td>${h.s}/${h.n} (${Math.round(h.s/h.n*100)}%)</td></tr>`).join("")}</table>`:`<p class="muted">Finish a quiz to see it here.</p>`}
+ <p class="small muted">Progress is saved in this browser on this device.</p><button id="reset">Reset my progress</button></div>`;
+ $("#reset").onclick=e=>{if(e.target.dataset.c){S={best:{},missed:{},history:[]};save();progress()}else{e.target.dataset.c=1;e.target.textContent="Tap again to confirm reset"}};
+}
+
+go("home");
+}
+</script>
+</body>
+</html>
