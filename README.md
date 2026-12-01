@@ -94,13 +94,11 @@ library
 
 ---
 
-## Science Coach (Periodo 2)
+## Science Review (Periodo 2)
 
-Plataforma tutor de **Science (5.º grado)** para preparar el test del periodo 2. Contenido tomado de las presentaciones **P2 W1, P2 W2 y P2 W3** (29 oct – 12 nov) y de la tarea 4.3:
+Repaso para el test de **Science (5.º grado)**, hecho con los materiales de repaso de la docente: *P2 W3 and W4 Review* (conversión de unidades en el SI) y *P2 W5 and W6 Review* (cap. 6: sistemas de referencia, coordenadas, distancia y desplazamiento, escalares y vectores, rapidez).
 
-- Cap. 4: 4.1 Respiratory System, 4.2 Muscular Strength & Endurance, 4.3 Muscular System
-- Cap. 5: 5.1 Fundamental & Derived Quantities, 5.2–5.3 SI, Rounding & Unit Conversion
-
-Incluye flashcards con audio, quizzes por tema, mapa muscular interactivo, laboratorio de redondeo y conversiones con ejercicios ilimitados, examen de práctica de 25 preguntas, repaso de errores e historial. El progreso se guarda en el navegador (`localStorage`).
+1. **Review**: ruta de 7 paradas; cada tarjeta explica un concepto con un dibujo, frases cortas, audio y traducción opcional al español.
+2. **Practice test**: 20 preguntas en 4 rondas de 5, sin cronómetro.
 
 Dirección: `https://gramirezfunes-cyber.github.io/jerifes/science/`
